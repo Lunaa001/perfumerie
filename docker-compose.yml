@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: perfumerie-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: perfumerie
+      POSTGRES_PASSWORD: perfumerie
+      POSTGRES_DB: perfumerie
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
